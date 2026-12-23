@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StackWatch: pricing and changelog alerts for the AI tools you depend on</title>
-<meta name="description" content="StackWatch watches the pricing pages, changelogs and docs of AI tools and APIs. Get a weekly digest plus instant alerts when prices move.">
+<meta name="description" content="StackWatch watches the pricing pages, changelogs and docs of AI tools and APIs. Get a weekly digest plus same day alerts when a check finds a price change.">
 <style>
   :root{
     --bg:#0b0e14; --bg2:#0f131c; --panel:#121826; --panel2:#161e30;
@@ -225,7 +225,7 @@
 
       <div class="digest-foot">
         <span>Next digest: Monday 09:00 GMT</span>
-        <span>Instant alerts this week: 1 (pricing)</span>
+        <span>Same day alerts this week: 1 (pricing)</span>
       </div>
     </div>
     <p class="sample-note">The digest above uses sample data written to show the format. Real digests are generated from live page changes on the tools you choose to watch. <a href="digest.html">See a full digest example</a>.</p>
@@ -235,7 +235,7 @@
   <div class="wrap watching">
     <p>Watching pages from</p>
     <div class="names">
-      <span>Anthropic</span><span>OpenAI</span><span>Stripe</span><span>Google AI</span><span>DeepSeek</span><span>OpenRouter</span><span>Vercel</span><span>Supabase</span><span>Replicate</span><span>Groq</span>
+      <span>Anthropic</span><span>OpenAI</span><span>Stripe</span><span>Google AI</span><span>Mistral</span><span>Cohere</span><span>Vercel</span><span>Pinecone</span><span>Replicate</span><span>LangChain</span>
     </div>
   </div>
 
@@ -249,7 +249,7 @@
         <div class="step">
           <div class="num">01</div>
           <h3>Add the pages you care about</h3>
-          <p>Paste the pricing pages, changelogs and docs of your stack, or start from our curated AI tools list. Most people watch 10 to 20 pages.</p>
+          <p>Paste the pricing pages, changelogs and docs of your stack, or start from our curated AI tools list. You can watch up to 15 pages on the planned monthly plan, or 30 on the annual plan.</p>
         </div>
         <div class="step">
           <div class="num">02</div>
@@ -259,7 +259,7 @@
         <div class="step">
           <div class="num">03</div>
           <h3>You get signal, not diffs</h3>
-          <p>A short digest lands every Monday with before and after values. Pricing changes skip the queue and alert you instantly, because those are the ones that cost money.</p>
+          <p>A short digest lands every Monday with before and after values. If a daily check finds a pricing change, an alert is sent within an hour of that check, rather than waiting for Monday, because those are the ones that cost money.</p>
         </div>
       </div>
     </div>
@@ -305,7 +305,7 @@
           <ul>
             <li>Watch up to 15 pages</li>
             <li>Weekly digest every Monday</li>
-            <li>Instant pricing change alerts</li>
+            <li>Same day pricing change alerts, within an hour of a check finding one</li>
             <li>AI classified changes, noise filtered</li>
             <li>Email support</li>
           </ul>
@@ -319,7 +319,7 @@
           <ul>
             <li>Watch up to 30 pages</li>
             <li>Weekly digest every Monday</li>
-            <li>Instant pricing change alerts</li>
+            <li>Same day pricing change alerts, within an hour of a check finding one</li>
             <li>AI classified changes, noise filtered</li>
             <li>MCP access: ask your coding agent what changed this week</li>
             <li>Priority support</li>
@@ -342,7 +342,7 @@
           <button type="submit" class="btn">Send me the digest</button>
         </form>
         <div class="success-box" id="signup-success">
-          <strong>Thanks for your interest.</strong> Please note: this preview form does not save or send your email yet, so you are not subscribed. To join the free digest list, or to register interest in the $12 monthly option, email the owner from the address you want the digest sent to. Want to see the product in the meantime? <a href="app.html">Open the app demo</a>.
+          <strong>Thanks for your interest.</strong> Please note: this preview form does not save or send your email yet, so you are not subscribed. To join the free digest list, or to register interest in the $12 monthly option, email shihaabalam@gmail.com from the address you want the digest sent to. Want to see the product in the meantime? <a href="app.html">Open the app demo</a>.
         </div>
         <p class="fine">One email a week once the list is live. No card required. Unsubscribe in one click.</p>
       </div>
@@ -350,7 +350,9 @@
   </section>
 
   <!-- FAQ -->
-  <section class="block" id="faq" style="padding-top:0">
+  <section class="block" <section><div class="wrap"><h2>What happens after you pay</h2>
+<p>You pay on Stripe. Within one working day you get an email from Shihaab Alam, the person who built StackWatch. You reply with the pages you want watched, your first checks run that day, and your first digest arrives the following Monday. Delivery is personal at this stage, not a self serve dashboard. Questions: shihaabalam@gmail.com.</p></div></section>
+id="faq" style="padding-top:0">
     <div class="wrap">
       <p class="kicker">FAQ</p>
       <h2 class="sec">Questions builders ask</h2>
@@ -362,10 +364,10 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">How is this different from a generic page change alert?<span class="arrow">+</span></button>
-          <div class="faq-a">Generic tools send you a screenshot diff every time anything moves, including cookie banners. StackWatch classifies each change as pricing, feature, breaking or noise, extracts the before and after values, and only sends you the ones that matter. Noise never reaches your inbox.</div>
+          <div class="faq-a">Generic tools send you a screenshot diff every time anything moves, including cookie banners. StackWatch classifies each change as pricing, feature, breaking or noise, extracts the before and after values, and only sends you the ones that matter. Noise is filtered out before anything is sent.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button">What counts as an instant alert?<span class="arrow">+</span></button>
+          <button class="faq-q" type="button">What counts as an same day alert?<span class="arrow">+</span></button>
           <div class="faq-a">Any change to a price, a plan limit or a rate limit on a page you watch. Those are sent within the hour of detection. Everything else waits for the Monday digest, so your inbox stays quiet.</div>
         </div>
         <div class="faq-item">
