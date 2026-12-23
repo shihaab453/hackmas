@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample output: FirstLine Forge</title>
+<meta name="description" content="A sample of FirstLine Forge output: five fictional companies, three ranked first lines each, with the website fact every line was written from.">
+<style>
+  :root{
+    --ink:#17202b; --muted:#5b6a7a; --line:#dde4ec; --bg:#ffffff; --soft:#f4f7fa;
+    --accent:#1f6f43; --accent-dark:#175c37; --accent-soft:#e7f3ec; --radius:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:16.5px;}
+  a{color:var(--accent-dark);}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 22px;}
+  header{border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+  .logo{font-weight:800; font-size:19px; letter-spacing:-.02em; color:var(--ink); text-decoration:none;}
+  .logo span{color:var(--accent);}
+  .nav a.back{color:var(--muted); text-decoration:none; font-size:15px;}
+  .nav a.back:hover{color:var(--ink);}
+  .btn{display:inline-block; background:var(--accent); color:#fff; border-radius:9px; padding:12px 22px; font-size:16px; font-weight:600; text-decoration:none;}
+  .btn:hover{background:var(--accent-dark);}
+  main{padding:52px 0 64px;}
+  h1{font-size:34px; letter-spacing:-.02em; margin-bottom:12px;}
+  .sub{color:var(--muted); font-size:18px; max-width:700px;}
+  .fictional{margin-top:20px; background:#fdf3e3; color:#7a5410; border-radius:9px; padding:12px 16px; font-size:14.5px; max-width:700px;}
+  .table-wrap{margin-top:34px; overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);}
+  table{border-collapse:collapse; width:100%; min-width:880px;}
+  th, td{text-align:left; vertical-align:top; padding:16px; border-bottom:1px solid var(--line);}
+  thead th{background:var(--soft); font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:#33414f;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.company{width:170px;}
+  td.company strong{display:block; font-size:16.5px;}
+  td.company span{color:var(--muted); font-size:13.5px; word-break:break-all;}
+  td.line{width:300px; font-size:15.5px;}
+  .rank{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:var(--accent-soft); color:var(--accent-dark); padding:3px 9px; border-radius:20px; margin-bottom:8px;}
+  td.fact{font-size:14.5px; color:#33414f;}
+  td.fact .src{display:block; margin-top:7px; font-size:13px; color:var(--muted); word-break:break-all;}
+  .how-read{margin-top:30px; max-width:760px;}
+  .how-read h2{font-size:22px; margin-bottom:10px;}
+  .how-read li{margin:0 0 8px 20px; color:var(--muted);}
+  .cta{margin-top:40px; border:1px solid #bcdcc9; background:#f7fbf8; border-radius:var(--radius); padding:28px;}
+  .cta h2{font-size:24px; margin-bottom:8px;}
+  .cta p{color:var(--muted); margin-bottom:18px; max-width:620px;}
+  .sample-form{margin-top:10px; max-width:620px;}
+  .sample-form .field{margin-bottom:14px;}
+  .sample-form label{display:block; font-weight:600; font-size:14.5px; margin-bottom:6px;}
+  .sample-form input{width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:9px; font-size:16px; font-family:inherit; background:#fff; color:var(--ink);}
+  .sample-form input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+  .sample-form .hint{font-size:13.5px; color:var(--muted); margin-top:6px;}
+  .sample-form button{background:var(--accent); color:#fff; border:none; border-radius:9px; padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer;}
+  .sample-form button:hover{background:var(--accent-dark);}
+  footer.site{border-top:1px solid var(--line); padding:30px 0; color:var(--muted); font-size:14.5px;}
+  @media (max-width:820px){ h1{font-size:28px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">FirstLine<span>Forge</span></a>
+    <a class="back" href="index.html">Back to FirstLine Forge</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Sample output</h1>
+    <p class="sub">This is the exact format a pack arrives in. Five companies, three ranked first lines each, and the website fact every line was written from, so you can check any of them before sending.</p>
+    <p class="fictional">The companies on this page are fictional, written to show the output format and quality bar. Facts and source pages are illustrative. Real packs use your real prospect list and their live websites.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Line 1 (top ranked)</th>
+            <th>Line 2</th>
+            <th>Line 3</th>
+            <th>Cited facts</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="company"><strong>Brightpath Logistics</strong><span>brightpathlogistics.example</span></td>
+            <td class="line"><span class="rank">Rank 1</span><br>"Saw Brightpath just opened the Leeds cross-dock site and is hiring three shift leads for it. That first quarter of volume ramp is usually where the rota cracks first."</td>
+            <td class="line"><span class="rank">Rank 2</span><br>"Your case study with the Doncaster furniture retailer mentioned cutting failed deliveries by 18 percent in six months. Most 3PLs we speak to win the contract, then lose the margin on exactly that problem."</td>
+            <td class="line"><span class="rank">Rank 3</span><br>"Noticed your services page now leads with same day palletised freight rather than general haulage. That shift usually means the sales team is chasing a different kind of account."</td>
+            <td class="fact">Careers page lists three Shift Lead roles at a new Leeds site. Case studies page reports an 18 percent cut in failed deliveries for a named retail client. Services page headline promotes same day palletised freight.
+              <span class="src">Sources: /careers, /case-studies, /services</span></td>
+          </tr>
+
+          <tr>
+            <td class="company"><strong>Copperline Brewing Co</strong><span>copperlinebrewing.example</span></td>
+            <td class="line"><span class="rank">Rank 1</span><br>"Congrats on getting the Citra pale into 40 more pubs this spring. That is usually the point where the dray routes stop being a whiteboard problem and start being a spreadsheet one."</td>
+            <td class="line"><span class="rank">Rank 2</span><br>"Saw the brewery taproom is now doing ticketed tasting nights twice a month. Filling the second night is normally harder than filling the first."</td>
+            <td class="line"><span class="rank">Rank 3</span><br>"Your trade page mentions minimum orders dropped to two casks for independent pubs. That opens a lot of doors, and a lot of small, awkward deliveries to go with them."</td>
+            <td class="fact">News post announces distribution into 40 additional pubs. Events page lists ticketed tasting nights twice monthly. Trade page states a two cask minimum order for independent pubs.
+              <span class="src">Sources: /news/spring-listings, /events, /trade</span></td>
+          </tr>
+
+          <tr>
+            <td class="company"><strong>Harlow and Finch Solicitors</strong><span>harlowfinch.example</span></td>
+            <td class="line"><span class="rank">Rank 1</span><br>"Saw the firm just added a dedicated commercial lease team in the Milton Keynes office. New service lines like that tend to outgrow the firm's referral network within about a year."</td>
+            <td class="line"><span class="rank">Rank 2</span><br>"Your guide on the 2026 lease code changes was the clearest version I found, including from firms three times your size. Content like that deserves more than the firm's own website reading it."</td>
+            <td class="line"><span class="rank">Rank 3</span><br>"Noticed two of your partners are listed as STEP members on their profiles. That is a trust signal most firms bury, and most clients never see before choosing."</td>
+            <td class="fact">Team page shows a new commercial lease team based in Milton Keynes. Resources section publishes a guide to 2026 lease code changes. Partner profiles list STEP membership.
+              <span class="src">Sources: /our-team, /resources/lease-code-guide, /our-team/profiles</span></td>
+          </tr>
+
+          <tr>
+            <td class="company"><strong>Northbeam Roofing</strong><span>northbeamroofing.example</span></td>
+            <td class="line"><span class="rank">Rank 1</span><br>"Saw Northbeam won the re-roofing contract for the two academy schools in Sheffield. Summer holiday deadlines on school work leave no slack when materials run late."</td>
+            <td class="line"><span class="rank">Rank 2</span><br>"Your site says the commercial team is now 14 strong after this year's hires. Coordinating that many crews usually breaks the group chat stage of job management."</td>
+            <td class="line"><span class="rank">Rank 3</span><br>"Noticed you publish a 20 year guarantee on flat roofing while most competitors in the area stop at 10. That is a stronger sales point than the homepage gives it credit for."</td>
+            <td class="fact">Projects page names a re-roofing contract for two Sheffield academy schools. About page states a 14 person commercial team. Flat roofing page advertises a 20 year guarantee.
+              <span class="src">Sources: /projects, /about, /flat-roofing</span></td>
+          </tr>
+
+          <tr>
+            <td class="company"><strong>Aldergrove Dental Studio</strong><span>aldergrovedental.example</span></td>
+            <td class="line"><span class="rank">Rank 1</span><br>"Saw Aldergrove is now offering evening implant consultations on Thursdays. Practices usually add those hours because daytime demand is spilling over, and the follow up workload spills with it."</td>
+            <td class="line"><span class="rank">Rank 2</span><br>"Your Invisalign page mentions a free initial scan until the end of the quarter. Offers with a deadline like that convert well, provided the enquiries get answered the same day."</td>
+            <td class="line"><span class="rank">Rank 3</span><br>"Noticed the practice added a second hygienist this year and updated the team page. Growing clinical teams usually feel it first in the recall list, not the diary."</td>
+            <td class="fact">Appointments page advertises Thursday evening implant consultations. Invisalign page promotes a free initial scan until the end of the quarter. Team page lists two hygienists, one marked as newly joined.
+              <span class="src">Sources: /appointments, /invisalign, /team</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="how-read">
+      <h2>How to read this</h2>
+      <ul>
+        <li>Rank 1 is the most specific line for that lead and the one we would send first.</li>
+        <li>Ranks 2 and 3 give you a different angle for a second touch or a different contact at the same company.</li>
+        <li>Every line traces back to the cited facts column. If a fact is wrong, the line does not ship.</li>
+        <li>In a real pack this table is a CSV with columns mapped to your Instantly or Smartlead variable names.</li>
+      </ul>
+    </div>
+
+    <div class="cta" id="sample-request">
+      <h2>Run it on your own list: request a free sample</h2>
+      <p>The free sample takes 25 of your real leads through this exact process. If the lines do not beat what you are sending now, you have lost nothing.</p>
+      <p>How requesting works: fill in the form below and press the button. That opens your own email app with a message addressed to the owner, shihaabalam@gmail.com, with the subject "FirstLine Forge sample request" and your details filled in. Press send in your email app to send it. Requests reach the owner by email, and he will reply to collect your 25 leads. There is no third party form service involved.</p>
+      <form class="sample-form" action="mailto:shihaabalam@gmail.com?subject=FirstLine%20Forge%20sample%20request" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="sr-name">Your name</label>
+          <input type="text" id="sr-name" name="Name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="sr-agency">Agency or company</label>
+          <input type="text" id="sr-agency" name="Agency" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="sr-website">Your website</label>
+          <input type="url" id="sr-website" name="Website" placeholder="https://youragency.com" required>
+        </div>
+        <div class="field">
+          <label for="sr-leads">Number of sample leads</label>
+          <input type="number" id="sr-leads" name="Sample leads" value="25" min="1" max="25" required>
+          <p class="hint">The free sample covers up to 25 leads.</p>
+        </div>
+        <button type="submit">Open my email app and request my free sample</button>
+        <p class="hint">Nothing is sent until you press send in your email app. Prefer to write the email yourself? Email shihaabalam@gmail.com with the subject "FirstLine Forge sample request" and the same details.</p>
+      </form>
+      <p style="margin-top:18px;">Prefer the form on the main page? <a href="index.html#sample-form">Go to the free sample section</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">FirstLine Forge. Sample output page. Companies shown are fictional.</div>
+</footer>
+
+</body>
+</html>

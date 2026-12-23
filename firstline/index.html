@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirstLine Forge: Personalised first lines for cold email, researched from real websites</title>
+<meta name="description" content="Upload a prospect list. We research every company website and return personalised first lines tied to cited facts, mapped for Instantly and Smartlead. Free 25 lead sample.">
+<style>
+  :root{
+    --ink:#17202b; --muted:#5b6a7a; --line:#dde4ec; --bg:#ffffff; --soft:#f4f7fa;
+    --accent:#1f6f43; --accent-dark:#175c37; --accent-soft:#e7f3ec;
+    --warn-bg:#fdf3e3; --warn-ink:#7a5410; --radius:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:17px;}
+  a{color:var(--accent-dark);}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 22px;}
+  header{border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); z-index:10;}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+  .logo{font-weight:800; font-size:19px; letter-spacing:-.02em; color:var(--ink); text-decoration:none;}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex; gap:26px; align-items:center; font-size:15px;}
+  .nav-links a{color:var(--muted); text-decoration:none;}
+  .nav-links a:hover{color:var(--ink);}
+  .btn{display:inline-block; background:var(--accent); color:#fff; border:none; border-radius:9px; padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer; text-decoration:none; text-align:center;}
+  .btn:hover{background:var(--accent-dark);}
+  .btn.small{padding:9px 16px; font-size:15px;}
+  .btn.ghost{background:#fff; color:var(--accent-dark); border:1px solid var(--accent);}
+  .btn.ghost:hover{background:var(--accent-soft);}
+  section{padding:64px 0;}
+  section.soft{background:var(--soft);}
+  h1{font-size:42px; line-height:1.12; letter-spacing:-.025em; margin-bottom:18px;}
+  h2{font-size:29px; letter-spacing:-.02em; margin-bottom:12px;}
+  h3{font-size:19px; margin-bottom:8px;}
+  .sub{color:var(--muted); font-size:19px; max-width:640px;}
+  .hero{padding:72px 0 56px;}
+  .hero .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px;}
+  .hero .note{margin-top:14px; font-size:14px; color:var(--muted);}
+  .kicker{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px;}
+  /* Before / after */
+  .ba-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:30px;}
+  .card{border:1px solid var(--line); border-radius:var(--radius); padding:24px; background:#fff;}
+  .card.bad{border-color:#ecd9d2; background:#fdf8f6;}
+  .card.good{border-color:#bcdcc9; background:#f7fbf8;}
+  .card .tag{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:20px; margin-bottom:14px;}
+  .card.bad .tag{background:#f6e3dc; color:#8a3b26;}
+  .card.good .tag{background:var(--accent-soft); color:var(--accent-dark);}
+  .email-line{font-size:18px; font-style:italic; line-height:1.5;}
+  .card .why{margin-top:16px; font-size:14.5px; color:var(--muted);}
+  .fact{margin-top:16px; border-top:1px dashed var(--line); padding-top:14px; font-size:14.5px;}
+  .fact strong{display:block; font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-dark); margin-bottom:5px;}
+  .fact a{font-size:13.5px; word-break:break-all;}
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:30px;}
+  .step .num{width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .step p{color:var(--muted); font-size:15.5px;}
+  code{background:#eef2f6; padding:1px 6px; border-radius:5px; font-size:.88em;}
+  /* Pricing */
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:30px; align-items:stretch;}
+  .price-card{display:flex; flex-direction:column;}
+  .price-card.featured{border:2px solid var(--accent); position:relative;}
+  .price-card .pop{position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font-size:12px; font-weight:700; letter-spacing:.05em; padding:4px 12px; border-radius:20px; text-transform:uppercase;}
+  .price{font-size:38px; font-weight:800; letter-spacing:-.02em;}
+  .price small{font-size:15px; font-weight:500; color:var(--muted);}
+  .per{color:var(--muted); font-size:14.5px; margin:4px 0 16px;}
+  .price-card ul{list-style:none; margin:0 0 22px; flex:1;}
+  .price-card li{padding:6px 0 6px 24px; position:relative; font-size:15.5px; color:#33414f;}
+  .price-card li::before{content:""; position:absolute; left:2px; top:13px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg);}
+  /* Form */
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  form .field{margin-bottom:16px;}
+  label{display:block; font-weight:600; font-size:14.5px; margin-bottom:6px;}
+  input, select, textarea{width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:9px; font-size:16px; font-family:inherit; background:#fff; color:var(--ink);}
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+  .hint{font-size:13px; color:var(--muted); margin-top:5px;}
+  .success{display:none; border:1px solid #bcdcc9; background:#f7fbf8; border-radius:var(--radius); padding:28px;}
+  .success h3{color:var(--accent-dark);}
+  /* Quotes */
+  .quote-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:30px;}
+  blockquote{font-size:16.5px; line-height:1.55;}
+  blockquote footer{margin-top:14px; font-size:14px; color:var(--muted); font-style:normal;}
+  .placeholder-note{background:var(--warn-bg); color:var(--warn-ink); border-radius:9px; padding:10px 14px; font-size:13.5px; margin-top:22px;}
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line); padding:20px 0;}
+  .faq-item:first-of-type{border-top:1px solid var(--line); margin-top:24px;}
+  .faq-item p{color:var(--muted); margin-top:8px; max-width:760px;}
+  footer.site{border-top:1px solid var(--line); padding:34px 0; color:var(--muted); font-size:14.5px;}
+  footer.site .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  @media (max-width:820px){
+    h1{font-size:33px;}
+    .ba-grid,.steps,.price-grid,.quote-grid,.form-grid{grid-template-columns:1fr;}
+    .nav-links a:not(.btn){display:none;}
+    section{padding:46px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">FirstLine<span>Forge</span></a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="sample.html">Sample output</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn small" href="#sample-form">Get a free sample</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wrap hero">
+  <p class="kicker">For cold email agencies and outbound teams</p>
+  <h1>First lines written from your prospect's actual website. Not from a template.</h1>
+  <p class="sub">Upload your prospect list. We research every company website and return three ranked first lines per lead, each tied to a real fact we found on their site, ready to drop into Instantly or Smartlead.</p>
+  <div class="cta-row">
+    <a class="btn" href="#sample-form">Get 25 leads free</a>
+    <a class="btn ghost" href="sample.html">See sample output</a>
+  </div>
+  <p class="note">Free sample: 25 of your leads, researched and returned, no card required. If the lines are not better than what you send now, do not buy a pack.</p>
+</div>
+
+<!-- BEFORE / AFTER -->
+<section class="soft">
+  <div class="wrap">
+    <h2>The difference is evidence</h2>
+    <p class="sub">Most personalisation tools rearrange the prospect's job title and company name. Ours starts with something specific their website actually says.</p>
+    <div class="ba-grid">
+      <div class="card bad">
+        <span class="tag">Generic</span>
+        <p class="email-line">"Hi Sarah, I noticed you are the Head of Operations at Brightpath Logistics and I help companies like yours streamline their processes..."</p>
+        <p class="why">Why it fails: it could be sent to anyone. It proves nothing was read, and recipients can tell in two seconds.</p>
+      </div>
+      <div class="card good">
+        <span class="tag">From FirstLine Forge</span>
+        <p class="email-line">"Saw Brightpath just opened the Leeds cross-dock site and is hiring three shift leads for it. That first quarter of volume ramp is usually where the rota cracks first."</p>
+        <div class="fact">
+          <strong>Fact it came from</strong>
+          Brightpath Logistics careers page lists three Shift Lead roles at a new Leeds site, posted this month.
+          <br><a href="sample.html">See how lines like this are sourced in the sample output</a>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:20px; color:var(--muted); font-size:15px;">Every line in a pack ships with the fact behind it and where we found it, so you can check any line before it goes into a campaign.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="card step">
+        <div class="num">1</div>
+        <h3>Upload your CSV</h3>
+        <p>Send a list with company names and website URLs. If some URLs are missing, we find the company site for you. Names and email addresses are optional and are never required for the research.</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <h3>We research every site</h3>
+        <p>Each website is read properly: services, recent news, case studies, hiring pages and product updates. Lines are written only from facts found on the site, and each one is ranked by how specific and usable it is.</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <h3>Get lines back, mapped</h3>
+        <p>You get a clean CSV with three ranked first lines per lead plus the cited fact for each. Columns are mapped to Instantly and Smartlead custom variables, so it imports straight into your live campaigns.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px; color:var(--muted); font-size:15px;">Standard turnaround is 24 to 48 hours depending on pack size. Files are delivered as <code>.csv</code> and open in Excel, Google Sheets, Instantly and Smartlead without reformatting.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="soft" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">One off packs. No subscription, no credits that expire, no seat pricing.</p>
+    <div class="price-grid">
+      <div class="card price-card">
+        <h3>Starter</h3>
+        <p class="price">$29 <small>one off</small></p>
+        <p class="per">250 leads, about $0.12 per lead</p>
+        <ul>
+          <li>3 ranked first lines per lead</li>
+          <li>Cited website fact for every line</li>
+          <li>Instantly and Smartlead CSV format</li>
+          <li>Missing website URLs found for you</li>
+          <li>Delivered within 48 hours</li>
+        </ul>
+        <a class="btn ghost" href="https://buy.stripe.com/7sY9AU0cS7A30mt2sNf3a01" target="_blank" rel="noopener">Buy the Starter pack</a>
+      </div>
+      <div class="card price-card featured">
+        <h3>Growth</h3>
+        <p class="price">$79 <small>one off</small></p>
+        <p class="per">1,000 leads, about $0.08 per lead</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>One fallback angle per lead for follow ups</li>
+          <li>Priority turnaround, within 24 hours</li>
+          <li>Split files per campaign if you need them</li>
+        </ul>
+        <a class="btn" href="https://buy.stripe.com/5kQ7sM4t8bQjedj8Rbf3a02" target="_blank" rel="noopener">Buy the Growth pack</a>
+      </div>
+      <div class="card price-card">
+        <h3>Agency</h3>
+        <p class="price">$149 <small>one off</small></p>
+        <p class="per">2,500 leads, about $0.06 per lead</p>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Best value for multi client agencies</li>
+          <li>Consistent style across client lists</li>
+          <li>Priority support while your campaign runs</li>
+        </ul>
+        <a class="btn ghost" href="https://buy.stripe.com/3cI8wQf7M9Ib2uB5EZf3a03" target="_blank" rel="noopener">Buy the Agency pack</a>
+      </div>
+    </div>
+    <p style="margin-top:20px; color:var(--muted); font-size:15px;">For comparison, established personalisation tools charge roughly $0.12 to $0.25 per lead on subscription plans. Packs here are one off, and every line comes with the evidence behind it.</p>
+  </div>
+</section>
+
+<!-- FREE SAMPLE FORM -->
+<section id="sample-form">
+  <div class="wrap">
+    <div class="form-grid">
+      <div>
+        <h2>Free sample: 25 of your leads</h2>
+        <p style="color:var(--muted); margin-top:10px;">Send us 25 leads from a list you are about to mail anyway. We research them and send back the finished lines with the facts behind them. Judge the output on your own data, not on our examples. Requests are handled by email: submitting the form shows you exactly how to send yours.</p>
+        <p style="color:var(--muted); margin-top:14px;">What happens next:</p>
+        <ul style="color:var(--muted); margin:14px 0 0 20px;">
+          <li style="margin-bottom:8px;">We confirm your sample request by email.</li>
+          <li style="margin-bottom:8px;">You reply with the 25 leads as a CSV or a simple list.</li>
+          <li>Finished lines come back within 48 hours, in Instantly and Smartlead format.</li>
+        </ul>
+      </div>
+      <div>
+        <form id="sampleRequestForm" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="agency">Agency or company</label>
+            <input type="text" id="agency" name="agency" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="tool">Sending tool</label>
+            <select id="tool" name="tool">
+              <option value="instantly">Instantly</option>
+              <option value="smartlead">Smartlead</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know about the list</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Industry, offer, the angle you usually lead with"></textarea>
+            <p class="hint">Your list data is used only to produce your sample and is not shared or resold.</p>
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Request my free sample</button>
+        </form>
+        <div class="success" id="formSuccess" role="status">
+          <h3>One more step: send your request by email</h3>
+          <p style="margin-top:8px; color:var(--muted);">This form on its own does not send anything yet. To request your free sample, email <a href="mailto:shihaabalam@gmail.com?subject=FirstLine%20Forge%20sample%20request">shihaabalam@gmail.com</a> with the subject "FirstLine Forge sample request" and include your name, your agency and your website. Your request goes straight to the owner by email. Once he has your 25 leads, the finished lines come back within 48 hours. You can also use the email form on the <a href="sample.html">sample page</a>, which fills in the email for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="soft">
+  <div class="wrap">
+    <h2>No testimonials yet, on purpose</h2>
+    <p class="sub" style="max-width:760px;">FirstLine Forge is new, so there are no customer quotes to show you and we are not going to invent any. Judge it the way we would: look at the <a href="sample.html">sample output</a>, then run the free 25 lead sample on your own list and compare the lines with what you send now.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq-item">
+      <h3>Will personalised first lines hurt my deliverability?</h3>
+      <p>No. Deliverability is driven by sending infrastructure, volume, list quality and spam complaints, not by whether an opening line is personalised. A specific, relevant first line tends to help the things that do protect deliverability over time: it lowers spam complaints and raises replies, both of which mailbox providers read as positive signals. What does hurt is sending the same generic line to thousands of people who mark it as spam. One caution: keep the rest of the email clean too. Personalisation does not rescue a weak domain setup or a bought list full of dead addresses.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Where does the data for each line come from?</h3>
+      <p>Only from the prospect company's own public website: their service pages, news and blog posts, case studies and careers pages. Every line is delivered with the fact it was written from and the page it came from, so you can verify it. We do not scrape LinkedIn profiles or buy third party data about individuals to write lines.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What do you do with my prospect list?</h3>
+      <p>Your list is used to produce your pack and nothing else. It is not sold, shared, rented or added to any shared database, and it is never used to write lines for another customer. Lists are deleted 30 days after delivery unless you ask us to keep them for a follow up order. If you need a data processing agreement for your own compliance, ask and we will sign one.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What format do I get back?</h3>
+      <p>A CSV with one row per lead: company, website, three ranked first lines, the cited fact and source page for each line, and a fallback angle on Growth and Agency packs. Columns are mapped to Instantly and Smartlead custom variable names by default. If you use a different sequencer, tell us and we will match its import format instead.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What if a website has almost nothing on it?</h3>
+      <p>It happens, mostly with very small companies. Where a site is too thin to support a genuinely specific line, we mark that lead clearly in the file rather than inventing something. Marked leads do not count against your pack total: if 40 of your 1,000 leads come back marked, you can send 40 replacements free.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How is this different from asking a chatbot to write openers?</h3>
+      <p>A chatbot given a company name writes from whatever it half remembers, and it will invent details when it has none. Every line here is written from the live website and shipped with its source, so a claim in the line can be checked against the page it came from. The ranking matters too: you get three options per lead ordered by specificity, not one guess.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How fast is delivery?</h3>
+      <p>Free samples and Growth and Agency packs are returned within 24 to 48 hours. Starter packs within 48 hours. If your list is unusually large or a campaign is going out sooner, mention it in the sample form notes and we will tell you honestly whether we can make your date.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What if the lines are not good enough, or I want a refund?</h3>
+      <p>Start with the free sample, so you see the quality on your own list before paying anything. In a paid pack, any lead where a website is too thin for a specific line is marked and does not count against your total, and you can send a replacement lead free. If a pack arrives materially different from what is described on this page, email us, and we will put it right or refund that pack.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I see the output before paying anything?</h3>
+      <p>Yes. There is a <a href="sample.html">sample results page</a> showing the exact format on fictional companies, and the free 25 lead sample runs the real process on your own list. We would rather you judged it on your data.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>FirstLine Forge. Personalised first lines, researched from real websites.</span>
+    <span><a href="sample.html">Sample output</a> &nbsp;·&nbsp; <a href="#pricing">Pricing</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('sampleRequestForm');
+    var success = document.getElementById('formSuccess');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name');
+      var email = document.getElementById('email');
+      if (!name.value.trim()) { name.focus(); return; }
+      if (!email.value.trim() || email.value.indexOf('@') === -1) { email.focus(); return; }
+      form.style.display = 'none';
+      success.style.display = 'block';
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>
+</body>
+</html>

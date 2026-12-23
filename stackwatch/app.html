@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StackWatch App: your watches and change feed</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#0f131c; --panel:#121826; --panel2:#161e30;
+    --line:#232c42; --line2:#2c3854;
+    --text:#e8ecf4; --muted:#9aa7bf; --faint:#6b7791;
+    --accent:#5eead4; --accent2:#7dd3fc; --amber:#fbbf24; --red:#f87171; --green:#4ade80;
+    --radius:14px;
+    --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .mono{font-family:var(--mono)}
+
+  header{border-bottom:1px solid var(--line);background:rgba(11,14,20,.9);position:sticky;top:0;z-index:40}
+  .nav{max-width:1180px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--text)}
+  .logo:hover{text-decoration:none}
+  .logo-mark{width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#06281f;font-family:var(--mono);font-weight:700;font-size:14px}
+  .user-chip{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+  .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#334155,#1e293b);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--accent)}
+  .plan-tag{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid #1d4d44;background:#0d2420;padding:3px 9px;border-radius:999px}
+  .demo-tag{font-family:var(--mono);font-size:11px;color:var(--amber);border:1px solid #4a3a14;background:#241d0c;padding:3px 9px;border-radius:999px}
+
+  .layout{max-width:1180px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h2{font-size:15px;font-weight:700;margin-bottom:4px}
+  .card .sub{font-size:13px;color:var(--faint);margin-bottom:16px}
+
+  /* Add watch form */
+  label{display:block;font-size:12.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.4px;margin:14px 0 6px;text-transform:uppercase}
+  label:first-of-type{margin-top:0}
+  input[type=url],input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--text);border-radius:9px;padding:10px 12px;font-size:14px;font-family:var(--font)}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#052e26;font-weight:600;padding:10px 18px;border-radius:10px;font-size:14px;border:1px solid var(--accent);cursor:pointer;width:100%;margin-top:18px;text-align:center}
+  .btn:hover{background:#7df0dc}
+  .form-msg{font-size:13px;margin-top:12px;display:none}
+  .form-msg.ok{color:var(--green)}
+  .form-msg.err{color:var(--red)}
+
+  /* Watch list */
+  .watch-list{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .watch-list h3{font-size:13px;font-family:var(--mono);color:var(--muted);letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px}
+  .watch-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .watch-item:last-child{border-bottom:none}
+  .status-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:7px}
+  .status-dot.paused{background:var(--faint)}
+  .watch-info{flex:1;min-width:0}
+  .watch-info .name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .watch-info .url{font-size:12px;color:var(--faint);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .watch-info .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .type-tag{flex:none;font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);margin-top:2px}
+  .watch-actions{display:flex;gap:6px;margin-top:8px}
+  .mini-btn{background:var(--panel2);border:1px solid var(--line2);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:7px;cursor:pointer;font-family:var(--font)}
+  .mini-btn:hover{color:var(--text);border-color:var(--accent)}
+  .mini-btn.danger:hover{color:var(--red);border-color:var(--red)}
+  .slots{font-size:12.5px;color:var(--faint);margin-top:14px;font-family:var(--mono)}
+
+  /* Feed */
+  .feed-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+  .feed-head h2{font-size:19px;font-weight:750}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter-btn{background:var(--panel);border:1px solid var(--line2);color:var(--muted);font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer;font-family:var(--font)}
+  .filter-btn:hover{color:var(--text)}
+  .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#052e26;font-weight:600}
+  .feed-sub{font-size:13.5px;color:var(--faint);margin-bottom:18px}
+
+  .feed-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+  .feed-item.instant{border-color:#5c2121}
+  .feed-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .badge{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;letter-spacing:.4px}
+  .badge.pricing{background:#3a1414;color:var(--red);border:1px solid #5c2121}
+  .badge.feature{background:#0f2e1d;color:var(--green);border:1px solid #1d4d31}
+  .badge.docs{background:#12283d;color:var(--accent2);border:1px solid #1e425f}
+  .badge.breaking{background:#33230a;color:var(--amber);border:1px solid #57400f}
+  .instant-tag{font-family:var(--mono);font-size:11px;color:var(--red)}
+  .feed-time{margin-left:auto;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+  .feed-item h3{font-size:16.5px;font-weight:650}
+  .feed-item h3 .src{color:var(--muted);font-weight:500;font-size:14px}
+  .feed-item p{font-size:14.5px;color:var(--muted);margin-top:4px}
+  .diff{font-family:var(--mono);font-size:12.5px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:11px;overflow-x:auto;white-space:nowrap}
+  .diff .old{color:var(--red)}
+  .diff .new{color:var(--green)}
+  .empty-feed{display:none;text-align:center;color:var(--faint);padding:44px 20px;border:1px dashed var(--line2);border-radius:var(--radius);font-size:14.5px}
+
+  .digest-banner{background:linear-gradient(90deg,#0d2420,var(--panel));border:1px solid #1d4d44;border-radius:var(--radius);padding:18px 22px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .digest-banner p{font-size:14.5px}
+  .digest-banner p strong{color:var(--accent)}
+  .digest-banner .mono{font-size:12.5px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 34px}
+  .foot{max-width:1180px;margin:0 auto;padding:0 24px;font-size:13px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><span class="logo-mark">S</span>StackWatch</a>
+    <div class="user-chip">
+      <span class="demo-tag">DEMO · MOCK DATA</span>
+      <span class="plan-tag">ANNUAL · FOUNDING</span>
+      <span class="avatar">SA</span>
+      <span>shihaab</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- LEFT: watches -->
+  <div class="card">
+    <h2>Add a watch</h2>
+    <p class="sub">Paste any public pricing, changelog or docs page. In the live product, checks run daily. This demo stores nothing and sends nothing.</p>
+    <form id="add-form">
+      <label for="f-url">Page URL</label>
+      <input type="url" id="f-url" placeholder="https://example.com/pricing" required>
+      <label for="f-name">Label</label>
+      <input type="text" id="f-name" placeholder="e.g. OpenAI pricing">
+      <label for="f-type">Page type</label>
+      <select id="f-type">
+        <option value="pricing">Pricing</option>
+        <option value="changelog">Changelog</option>
+        <option value="docs">Docs</option>
+      </select>
+      <button type="submit" class="btn">Start watching</button>
+      <p class="form-msg" id="form-msg"></p>
+    </form>
+
+    <div class="watch-list">
+      <h3>Your watches</h3>
+      <div id="watch-list"></div>
+      <p class="slots" id="slots-note"></p>
+    </div>
+  </div>
+
+  <!-- RIGHT: feed -->
+  <div>
+    <div class="digest-banner">
+      <p><strong>Next digest:</strong> Monday 09:00 GMT · 4 changes queued so far this week</p>
+      <span class="mono">Instant alerts: on for pricing pages</span>
+    </div>
+
+    <div class="feed-head">
+      <h2>Change feed</h2>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="pricing" type="button">Pricing</button>
+        <button class="filter-btn" data-filter="feature" type="button">Features</button>
+        <button class="filter-btn" data-filter="breaking" type="button">Breaking</button>
+        <button class="filter-btn" data-filter="docs" type="button">Docs</button>
+      </div>
+    </div>
+    <p class="feed-sub">Demo feed with sample changes, shown to display the format. In the live product these are the classified changes from your watched pages. Cookie banners, footer edits and other noise never appear here.</p>
+
+    <div id="feed"></div>
+    <div class="empty-feed" id="empty-feed">No changes in this category yet. When a watched page changes, it will show up here.</div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span>StackWatch app demo. All data on this page is mock data stored only in your browser tab.</span>
+    <span><a href="index.html">Back to the landing page</a></span>
+  </div>
+</footer>
+
+<script>
+  // ---- Mock data (demo only, lives in this page, nothing is sent anywhere) ----
+  var watches = [
+    { id: 1, name: "Anthropic pricing", url: "anthropic.com/pricing", type: "pricing", lastCheck: "12 min ago", paused: false },
+    { id: 2, name: "OpenAI changelog", url: "platform.openai.com/docs/changelog", type: "changelog", lastCheck: "12 min ago", paused: false },
+    { id: 3, name: "Stripe API docs", url: "docs.stripe.com/api", type: "docs", lastCheck: "1 hr ago", paused: false },
+    { id: 4, name: "DeepSeek pricing", url: "api-docs.deepseek.com/quick_start/pricing", type: "pricing", lastCheck: "1 hr ago", paused: false },
+    { id: 5, name: "OpenRouter models", url: "openrouter.ai/models", type: "pricing", lastCheck: "3 hrs ago", paused: true }
+  ];
+
+  var feed = [
+    {
+      kind: "pricing", instant: true, time: "Today, 08:14",
+      title: "Claude Opus output tokens drop 25%", src: "Anthropic pricing",
+      body: "Anthropic cut output pricing on its flagship tier. Output heavy agent runs get roughly a fifth cheaper with no action needed.",
+      diff: ["- output: $25.00 / 1M tokens", "+ output: $18.75 / 1M tokens"]
+    },
+    {
+      kind: "feature", instant: false, time: "Yesterday, 16:40",
+      title: "New realtime model variant ships", src: "OpenAI changelog",
+      body: "A lower latency realtime model joined the API with per minute audio pricing. Relevant if you build voice agents on the full size model today.",
+      diff: ["+ gpt-realtime-mini: $0.06 / min audio in"]
+    },
+    {
+      kind: "breaking", instant: false, time: "Mon, 11:02",
+      title: "Webhook signature header renamed in next API version", src: "Stripe API docs",
+      body: "The upcoming Stripe API version renames the webhook signature header. Pinned endpoints keep working, upgraded ones need the new name in verification code.",
+      diff: ["- Stripe-Signature", "+ Stripe-Webhook-Signature (from API 2027-03)"]
+    },
+    {
+      kind: "pricing", instant: false, time: "Mon, 09:31",
+      title: "DeepSeek off peak discount window extended", src: "DeepSeek pricing",
+      body: "The off peak discount window for the flash tier now runs two hours longer each night. Batch jobs scheduled after 22:30 GMT get the lower rate.",
+      diff: ["- off peak: 16:30 to 00:30 UTC", "+ off peak: 16:30 to 02:30 UTC"]
+    },
+    {
+      kind: "docs", instant: false, time: "Sun, 14:05",
+      title: "Rate limit table updated, free tier tightened", src: "Context.dev docs",
+      body: "Free tier monitor allowance dropped from 10 pages to 5. Paid tiers unchanged. This watch list entry came from a docs page, filed under docs rather than pricing.",
+      diff: ["- free tier: 10 monitored pages", "+ free tier: 5 monitored pages"]
+    }
+  ];
+
+  var MAX_SLOTS = 30;
+  var nextId = 6;
+
+  // ---- Render watch list ----
+  function renderWatches() {
+    var list = document.getElementById('watch-list');
+    list.innerHTML = '';
+    watches.forEach(function (w) {
+      var item = document.createElement('div');
+      item.className = 'watch-item';
+      item.innerHTML =
+        '<span class="status-dot' + (w.paused ? ' paused' : '') + '"></span>' +
+        '<div class="watch-info">' +
+          '<div class="name"></div>' +
+          '<div class="url"></div>' +
+          '<div class="meta">' + (w.paused ? 'Paused' : 'Last checked ' + w.lastCheck) + '</div>' +
+          '<div class="watch-actions">' +
+            '<button class="mini-btn" data-act="toggle" data-id="' + w.id + '" type="button">' + (w.paused ? 'Resume' : 'Pause') + '</button>' +
+            '<button class="mini-btn danger" data-act="remove" data-id="' + w.id + '" type="button">Remove</button>' +
+          '</div>' +
+        '</div>' +
+        '<span class="type-tag">' + w.type + '</span>';
+      item.querySelector('.name').textContent = w.name;
+      item.querySelector('.url').textContent = w.url;
+      list.appendChild(item);
+    });
+    document.getElementById('slots-note').textContent =
+      watches.length + ' of ' + MAX_SLOTS + ' watch slots used on the Annual plan';
+  }
+
+  // ---- Render feed ----
+  var activeFilter = 'all';
+  function renderFeed() {
+    var box = document.getElementById('feed');
+    box.innerHTML = '';
+    var shown = 0;
+    feed.forEach(function (f) {
+      if (activeFilter !== 'all' && f.kind !== activeFilter) return;
+      shown++;
+      var el = document.createElement('article');
+      el.className = 'feed-item' + (f.instant ? ' instant' : '');
+      var diffHtml = f.diff.map(function (line) {
+        var cls = line.charAt(0) === '-' ? 'old' : 'new';
+        return '<span class="' + cls + '">' + line + '</span>';
+      }).join('<br>');
+      el.innerHTML =
+        '<div class="feed-top">' +
+          '<span class="badge ' + f.kind + '">' + f.kind.toUpperCase() + '</span>' +
+          (f.instant ? '<span class="instant-tag">INSTANT ALERT · SENT</span>' : '') +
+          '<span class="feed-time">' + f.time + '</span>' +
+        '</div>' +
+        '<h3></h3>' +
+        '<p></p>' +
+        '<div class="diff">' + diffHtml + '</div>';
+      el.querySelector('h3').innerHTML = '';
+      var titleText = document.createTextNode(f.title + ' ');
+      var srcSpan = document.createElement('span');
+      srcSpan.className = 'src';
+      srcSpan.textContent = '· ' + f.src;
+      el.querySelector('h3').appendChild(titleText);
+      el.querySelector('h3').appendChild(srcSpan);
+      el.querySelector('p').textContent = f.body;
+      box.appendChild(el);
+    });
+    document.getElementById('empty-feed').style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  // ---- Filters ----
+  document.getElementById('filters').addEventListener('click', function (e) {
+    if (e.target.tagName !== 'BUTTON') return;
+    document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+    e.target.classList.add('active');
+    activeFilter = e.target.getAttribute('data-filter');
+    renderFeed();
+  });
+
+  // ---- Watch actions (pause, resume, remove) ----
+  document.getElementById('watch-list').addEventListener('click', function (e) {
+    if (e.target.tagName !== 'BUTTON') return;
+    var id = parseInt(e.target.getAttribute('data-id'), 10);
+    var act = e.target.getAttribute('data-act');
+    if (act === 'toggle') {
+      watches.forEach(function (w) { if (w.id === id) w.paused = !w.paused; });
+    }
+    if (act === 'remove') {
+      watches = watches.filter(function (w) { return w.id !== id; });
+    }
+    renderWatches();
+  });
+
+  // ---- Add watch form ----
+  document.getElementById('add-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var urlInput = document.getElementById('f-url');
+    var nameInput = document.getElementById('f-name');
+    var typeInput = document.getElementById('f-type');
+    var msg = document.getElementById('form-msg');
+    var raw = urlInput.value.trim();
+
+    msg.style.display = 'block';
+    if (!raw || raw.indexOf('.') === -1) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'That does not look like a valid page URL. Check it and try again.';
+      return;
+    }
+    if (watches.length >= MAX_SLOTS) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'All ' + MAX_SLOTS + ' watch slots are used on this plan. Remove one to add another.';
+      return;
+    }
+    var clean = raw.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    var label = nameInput.value.trim() || clean;
+    watches.unshift({
+      id: nextId++, name: label, url: clean,
+      type: typeInput.value, lastCheck: 'just now', paused: false
+    });
+    renderWatches();
+    msg.className = 'form-msg ok';
+    msg.textContent = 'Added ' + clean + ' to this demo list. Nothing is being watched yet: in the live product the first check would run within the hour, then daily.';
+    urlInput.value = '';
+    nameInput.value = '';
+  });
+
+  renderWatches();
+  renderFeed();
+</script>
+</body>
+</html>

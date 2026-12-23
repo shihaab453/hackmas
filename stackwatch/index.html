@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StackWatch: pricing and changelog alerts for the AI tools you depend on</title>
+<meta name="description" content="StackWatch watches the pricing pages, changelogs and docs of AI tools and APIs. Get a weekly digest plus instant alerts when prices move.">
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#0f131c; --panel:#121826; --panel2:#161e30;
+    --line:#232c42; --line2:#2c3854;
+    --text:#e8ecf4; --muted:#9aa7bf; --faint:#6b7791;
+    --accent:#5eead4; --accent2:#7dd3fc; --amber:#fbbf24; --red:#f87171; --green:#4ade80;
+    --radius:14px;
+    --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text)}
+  .logo:hover{text-decoration:none}
+  .logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#06281f;font-family:var(--mono);font-weight:700;font-size:15px}
+  .nav-links{display:flex;gap:28px;align-items:center;font-size:14px}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--text);text-decoration:none}
+  .btn{display:inline-block;background:var(--accent);color:#052e26;font-weight:600;padding:10px 20px;border-radius:10px;font-size:14px;border:1px solid var(--accent);cursor:pointer;transition:transform .08s ease, background .15s ease}
+  .btn:hover{background:#7df0dc;text-decoration:none;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+  .btn.ghost:hover{background:var(--panel2)}
+  .btn.small{padding:7px 14px;font-size:13px}
+  @media(max-width:640px){.nav-links a.hide-m{display:none}}
+
+  /* Hero */
+  .hero{padding:84px 0 30px;text-align:center}
+  .pill{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--line2);background:var(--panel);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+  .hero h1{font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-1.5px;max-width:820px;margin:0 auto 20px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:19px;color:var(--muted);max-width:640px;margin:0 auto 34px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .hero-note{font-size:13px;color:var(--faint)}
+  @media(max-width:640px){.hero h1{font-size:36px}.hero p.sub{font-size:16px}}
+
+  /* Digest sample */
+  .digest-section{padding:44px 0 10px}
+  .digest-shell{max-width:780px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .digest-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .digest-head .dots{display:flex;gap:7px}
+  .digest-head .dots span{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+  .digest-head .dots span:first-child{background:#3a2a2e}
+  .digest-title{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .sample-tag{font-family:var(--mono);font-size:11px;color:var(--amber);border:1px solid #4a3a14;background:#241d0c;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .digest-meta{padding:20px 22px 6px}
+  .digest-meta h3{font-size:19px;font-weight:700}
+  .digest-meta p{color:var(--muted);font-size:14px}
+  .change{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:14px}
+  .change:first-of-type{border-top:none}
+  .badge{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;height:fit-content;margin-top:3px;letter-spacing:.4px}
+  .badge.pricing{background:#3a1414;color:var(--red);border:1px solid #5c2121}
+  .badge.feature{background:#0f2e1d;color:var(--green);border:1px solid #1d4d31}
+  .badge.docs{background:#12283d;color:var(--accent2);border:1px solid #1e425f}
+  .badge.breaking{background:#33230a;color:var(--amber);border:1px solid #57400f}
+  .change-body h4{font-size:15px;font-weight:650}
+  .change-body h4 .tool{color:var(--muted);font-weight:500}
+  .change-body p{font-size:14px;color:var(--muted);margin-top:2px}
+  .diff{font-family:var(--mono);font-size:12.5px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:9px;overflow-x:auto;white-space:nowrap}
+  .diff .old{color:var(--red)}
+  .diff .new{color:var(--green)}
+  .digest-foot{padding:14px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .sample-note{text-align:center;font-size:12.5px;color:var(--faint);margin-top:14px}
+
+  /* Logos strip */
+  .watching{padding:38px 0 6px;text-align:center}
+  .watching p{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;color:var(--faint);text-transform:uppercase;margin-bottom:16px}
+  .watching .names{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .watching .names span{font-size:14px;color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:7px 15px;border-radius:999px}
+
+  /* How it works */
+  section.block{padding:72px 0}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;text-align:center;margin-bottom:12px}
+  h2.sec{font-size:34px;font-weight:800;letter-spacing:-.8px;text-align:center;margin-bottom:14px}
+  p.sec-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 44px;font-size:16px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .step .num{font-family:var(--mono);color:var(--accent);font-size:13px;border:1px solid var(--line2);width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .step h3{font-size:17px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:14.5px}
+
+  /* Why */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.why-grid{grid-template-columns:1fr}}
+  .why{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .why h3{font-size:16px;margin-bottom:8px}
+  .why p{color:var(--muted);font-size:14.5px}
+  .why .big{font-size:26px;font-weight:800;color:var(--accent);font-family:var(--mono)}
+
+  /* Pricing */
+  .pricing-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;max-width:820px;margin:0 auto;align-items:stretch}
+  @media(max-width:760px){.pricing-grid{grid-template-columns:1fr}}
+  .price-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+  .price-card.featured{border-color:var(--accent);background:linear-gradient(180deg,#12241f,var(--panel) 55%);position:relative;box-shadow:0 18px 50px rgba(94,234,212,.08)}
+  .deal-tag{position:absolute;top:-13px;left:30px;background:var(--accent);color:#052e26;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+  .price-card h3{font-size:16px;font-weight:700}
+  .price-card .amount{font-size:44px;font-weight:800;letter-spacing:-1px;margin:12px 0 2px}
+  .price-card .amount span{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .price-card .per-note{color:var(--muted);font-size:13.5px;margin-bottom:20px}
+  .price-card ul{list-style:none;margin-bottom:26px;flex:1}
+  .price-card li{font-size:14.5px;color:var(--muted);padding:6px 0 6px 26px;position:relative}
+  .price-card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .price-card .btn{text-align:center}
+  .save-note{font-size:13px;color:var(--accent);margin-top:12px;text-align:center;font-family:var(--mono)}
+
+  /* Signup */
+  .signup{background:linear-gradient(180deg,var(--bg2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:44px 30px;text-align:center;max-width:780px;margin:0 auto}
+  .signup h2{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-bottom:10px}
+  .signup p{color:var(--muted);max-width:520px;margin:0 auto 26px;font-size:15.5px}
+  .signup form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .signup input[type=email]{background:var(--bg);border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:12px 16px;font-size:15px;width:320px;max-width:100%;font-family:var(--font)}
+  .signup input[type=email]:focus{outline:none;border-color:var(--accent)}
+  .signup .fine{font-size:12.5px;color:var(--faint);margin-top:16px}
+  .success-box{display:none;background:#0f2e1d;border:1px solid #1d4d31;color:#bbf7d0;border-radius:10px;padding:16px 20px;max-width:520px;margin:0 auto;font-size:15px}
+  .success-box strong{color:var(--green)}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+  .faq-q{width:100%;background:none;border:none;color:var(--text);font-family:var(--font);font-size:15.5px;font-weight:600;text-align:left;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-q .arrow{color:var(--accent);font-family:var(--mono);transition:transform .2s ease;flex:none}
+  .faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+  .faq-a{display:none;padding:0 22px 18px;color:var(--muted);font-size:14.5px}
+  .faq-item.open .faq-a{display:block}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--faint)}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span class="logo-mark">S</span>StackWatch</a>
+    <nav class="nav-links">
+      <a href="#digest" class="hide-m">Sample digest</a>
+      <a href="digest.html" class="hide-m">Full digest example</a>
+      <a href="#how" class="hide-m">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq" class="hide-m">FAQ</a>
+      <a href="app.html" class="btn small ghost">Open the app</a>
+      <a href="#signup" class="btn small">Get the free digest</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="pill">Pricing, changelog and docs monitoring for AI tools</span>
+    <h1>Your stack changes prices while you sleep. <span class="grad">Know first.</span></h1>
+    <p class="sub">StackWatch checks the pricing pages, changelogs and docs of the AI tools you build on. You get one short weekly digest by email, plus a fast alert when a price changes.</p>
+    <div class="hero-cta">
+      <a href="#signup" class="btn">Get the free weekly digest</a>
+      <a href="app.html" class="btn ghost">See the live app demo</a>
+    </div>
+    <p class="hero-note">Free public digest every Monday. No card, no spam, unsubscribe any time.</p>
+  </div>
+
+  <!-- SAMPLE DIGEST -->
+  <div class="wrap digest-section" id="digest">
+    <div class="digest-shell">
+      <div class="digest-head">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="digest-title">StackWatch Digest · Week 52</span>
+        <span class="sample-tag">SAMPLE DATA</span>
+      </div>
+      <div class="digest-meta">
+        <h3>4 changes worth your attention this week</h3>
+        <p>Checked 46 pages across 18 tools. 42 pages had no meaningful change. Noise filtered out: cookie banners, footer edits, blog posts.</p>
+      </div>
+
+      <div class="change">
+        <span class="badge pricing">PRICING</span>
+        <div class="change-body">
+          <h4>Claude Opus output tokens drop 25% <span class="tool">· Anthropic pricing page</span></h4>
+          <p>Anthropic cut output pricing on its flagship tier. If your agent runs are output heavy, your per run cost just fell by roughly a fifth. No action needed, new rate applies automatically.</p>
+          <div class="diff"><span class="old">- output: $25.00 / 1M tokens</span><br><span class="new">+ output: $18.75 / 1M tokens</span></div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="badge feature">FEATURE</span>
+        <div class="change-body">
+          <h4>New realtime model variant ships <span class="tool">· OpenAI changelog</span></h4>
+          <p>OpenAI added a lower latency realtime model to the API with per minute audio pricing. Worth a look if you are building voice agents and currently paying for the full size model.</p>
+          <div class="diff"><span class="new">+ gpt-realtime-mini: $0.06 / min audio in</span></div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="badge breaking">BREAKING</span>
+        <div class="change-body">
+          <h4>Webhooks signature header renamed in next API version <span class="tool">· Stripe docs</span></h4>
+          <p>Stripe's upcoming API version renames the webhook signature header. Endpoints pinned to the current version keep working, but anything you upgrade after March will need the new header name in your verification code.</p>
+          <div class="diff"><span class="old">- Stripe-Signature</span><br><span class="new">+ Stripe-Webhook-Signature (from API 2027-03)</span></div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="badge docs">DOCS</span>
+        <div class="change-body">
+          <h4>Rate limit table updated, free tier tightened <span class="tool">· Context.dev docs</span></h4>
+          <p>The free tier monitor allowance dropped from 10 pages to 5. Paid tiers unchanged. If you run free monitors, consolidate them before the new limit applies on 1 January.</p>
+          <div class="diff"><span class="old">- free tier: 10 monitored pages</span><br><span class="new">+ free tier: 5 monitored pages</span></div>
+        </div>
+      </div>
+
+      <div class="digest-foot">
+        <span>Next digest: Monday 09:00 GMT</span>
+        <span>Instant alerts this week: 1 (pricing)</span>
+      </div>
+    </div>
+    <p class="sample-note">The digest above uses sample data written to show the format. Real digests are generated from live page changes on the tools you choose to watch. <a href="digest.html">See a full digest example</a>.</p>
+  </div>
+
+  <!-- WATCHING STRIP -->
+  <div class="wrap watching">
+    <p>Watching pages from</p>
+    <div class="names">
+      <span>Anthropic</span><span>OpenAI</span><span>Stripe</span><span>Google AI</span><span>DeepSeek</span><span>OpenRouter</span><span>Vercel</span><span>Supabase</span><span>Replicate</span><span>Groq</span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 class="sec">Three steps, then it runs itself</h2>
+      <p class="sec-sub">No dashboards to babysit and no diff noise. StackWatch reads the pages, works out what actually changed, and writes it up like a colleague would.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Add the pages you care about</h3>
+          <p>Paste the pricing pages, changelogs and docs of your stack, or start from our curated AI tools list. Most people watch 10 to 20 pages.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>We check them every day</h3>
+          <p>Every page is fetched and compared daily. Software then sorts each change into a type (price change, limit change, new feature, feature removed) and discards noise like cookie banners and footer tweaks.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>You get signal, not diffs</h3>
+          <p>A short digest lands every Monday with before and after values. Pricing changes skip the queue and alert you instantly, because those are the ones that cost money.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Why builders pay for this</p>
+      <h2 class="sec">The change you miss is the expensive one</h2>
+      <p class="sec-sub">A rival can drop their price while you find out weeks later. A provider can raise API rates and the first sign is a bigger invoice. Watching the pages yourself is the usual fix, and it is easy to forget.</p>
+      <div class="why-grid">
+        <div class="why">
+          <p class="big">$49/mo</p>
+          <h3>What narrow tools charge</h3>
+          <p>Changelog only monitors aimed at teams charge up to $49 per month. StackWatch covers pricing, changelogs and docs for solo builders at a fraction of that.</p>
+        </div>
+        <div class="why">
+          <p class="big">Under $1/mo</p>
+          <h3>What it costs us to watch your pages</h3>
+          <p>Our monitoring runs on Context.dev, and the checks for one user cost under $1 a month in credits. Low running costs are how the founding price can be $99 for a full year.</p>
+        </div>
+        <div class="why">
+          <p class="big">60 sec</p>
+          <h3>Time to read the digest</h3>
+          <p>Before and after values, one line on why it matters, nothing else. If a week has no real changes, the digest says so in one line and you move on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2 class="sec">Simple pricing</h2>
+      <p class="sec-sub">The founding deal is $99 for one year, paid once through Stripe. A $12 monthly option is planned but is not on sale yet, so you cannot buy it today.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Monthly (not on sale yet)</h3>
+          <p class="amount">$12<span> / month</span></p>
+          <p class="per-note">Planned price. Monthly billing is not open yet, so there is no monthly checkout. Join the free digest below and we will email you when it opens.</p>
+          <ul>
+            <li>Watch up to 15 pages</li>
+            <li>Weekly digest every Monday</li>
+            <li>Instant pricing change alerts</li>
+            <li>AI classified changes, noise filtered</li>
+            <li>Email support</li>
+          </ul>
+          <a href="#signup" class="btn ghost">Register interest in monthly</a>
+        </div>
+        <div class="price-card featured">
+          <span class="deal-tag">FOUNDING DEAL</span>
+          <h3>Annual</h3>
+          <p class="amount">$99<span> / year</span></p>
+          <p class="per-note">One payment. Founding price locked for life while you stay subscribed.</p>
+          <ul>
+            <li>Watch up to 30 pages</li>
+            <li>Weekly digest every Monday</li>
+            <li>Instant pricing change alerts</li>
+            <li>AI classified changes, noise filtered</li>
+            <li>MCP access: ask your coding agent what changed this week</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="https://buy.stripe.com/4gM00kaRw7A3b17d7rf3a00" class="btn" target="_blank" rel="noopener">Get the founding deal</a>
+          <p class="save-note">One payment of $99 for 12 months</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section class="block" id="signup" style="padding-top:0">
+    <div class="wrap">
+      <div class="signup">
+        <h2>Try it free first: the public digest</h2>
+        <p>Every Monday we publish a free digest of the biggest changes across the major AI tools. Read it for a few weeks, then decide if you want your own stack watched.</p>
+        <form id="signup-form" novalidate>
+          <input type="email" id="signup-email" placeholder="you@yourproject.dev" autocomplete="email" required>
+          <button type="submit" class="btn">Send me the digest</button>
+        </form>
+        <div class="success-box" id="signup-success">
+          <strong>Thanks for your interest.</strong> Please note: this preview form does not save or send your email yet, so you are not subscribed. To join the free digest list, or to register interest in the $12 monthly option, email the owner from the address you want the digest sent to. Want to see the product in the meantime? <a href="app.html">Open the app demo</a>.
+        </div>
+        <p class="fine">One email a week once the list is live. No card required. Unsubscribe in one click.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2 class="sec">Questions builders ask</h2>
+      <p class="sec-sub"></p>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button">Which pages can I watch?<span class="arrow">+</span></button>
+          <div class="faq-a">Any public pricing page, changelog, release notes page or docs page. Paste the URL and StackWatch starts checking it daily. If a page needs JavaScript to render, that is handled for you.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">How is this different from a generic page change alert?<span class="arrow">+</span></button>
+          <div class="faq-a">Generic tools send you a screenshot diff every time anything moves, including cookie banners. StackWatch classifies each change as pricing, feature, breaking or noise, extracts the before and after values, and only sends you the ones that matter. Noise never reaches your inbox.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">What counts as an instant alert?<span class="arrow">+</span></button>
+          <div class="faq-a">Any change to a price, a plan limit or a rate limit on a page you watch. Those are sent within the hour of detection. Everything else waits for the Monday digest, so your inbox stays quiet.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">What does the founding deal actually lock in?<span class="arrow">+</span></button>
+          <div class="faq-a">The $99 annual price is yours for as long as you keep the subscription running. If the public price rises later, yours does not. Founding members also get MCP access included, which will be a paid add on later.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">How do I get the digest and alerts?<span class="arrow">+</span></button>
+          <div class="faq-a">By email. The weekly digest arrives every Monday at 09:00 GMT and covers the pages you watch. If a pricing page you watch changes, an alert email is sent within the hour of the change being detected, rather than waiting for Monday.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">What data does StackWatch use?<span class="arrow">+</span></button>
+          <div class="faq-a">Only the public web pages you ask it to watch: pricing pages, changelogs, release notes and docs. It does not need access to your code, your accounts or your usage data, and it does not read pages that sit behind a login.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Can I cancel, and can I get a refund?<span class="arrow">+</span></button>
+          <div class="faq-a">Yes to cancel: in two clicks from the app, no email to support and no retention maze. Annual plans are refunded in full if you cancel within the first 30 days. After 30 days you can still cancel, and your watches keep running until the end of the year you paid for.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Do you watch private or logged in pages?<span class="arrow">+</span></button>
+          <div class="faq-a">No. StackWatch only reads public pages. That covers the pricing, changelog and docs pages of almost every tool, since those are published for customers to read.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>StackWatch. Built in public for Hackmas 2026.</span>
+    <span><a href="app.html">App demo</a> &nbsp;·&nbsp; <a href="digest.html">Digest example</a> &nbsp;·&nbsp; <a href="#pricing">Pricing</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a></span>
+  </div>
+</footer>
+
+<script>
+  // Signup form: front end only demo. Nothing is stored or sent anywhere.
+  document.getElementById('signup-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('signup-email').value.trim();
+    if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+      document.getElementById('signup-email').focus();
+      document.getElementById('signup-email').style.borderColor = 'var(--red)';
+      return;
+    }
+    this.style.display = 'none';
+    document.getElementById('signup-success').style.display = 'block';
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement;
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
